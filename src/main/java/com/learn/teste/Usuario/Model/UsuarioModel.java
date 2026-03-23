@@ -14,6 +14,9 @@ public class UsuarioModel {
     @Column(name = "NOME_USUARIO")
     private String nome;
 
+    @Column(name = "COD_USUARIO_PRINCIPAL")
+    private Long idUsuarioPrincipal;
+
     public Long getId() {
         return id;
     }
@@ -30,10 +33,19 @@ public class UsuarioModel {
         this.nome = nome;
     }
 
+    public Long getIdUsuarioPrincipal() {
+        return idUsuarioPrincipal;
+    }
+
+    public void setIdUsuarioPrincipal(Long idUsuarioPrincipal) {
+        this.idUsuarioPrincipal = idUsuarioPrincipal;
+    }
+
     public UsuarioModel() {}
 
-    public UsuarioModel(Long id, String nome) {
-        this.id = id;
+    public UsuarioModel(Long idUsuarioPrincipal, String nome, Long id) {
+        this.idUsuarioPrincipal = idUsuarioPrincipal;
         this.nome = nome;
+        this.id = id;
     }
 }
